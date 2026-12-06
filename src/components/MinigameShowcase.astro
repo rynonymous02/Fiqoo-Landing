@@ -7,8 +7,15 @@ const bullets = [
 ];
 ---
 
-<section id="minigame" class="relative overflow-hidden bg-[#e65100] px-6 py-20 text-white sm:px-10">
-  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+<section id="minigame" class="relative overflow-hidden bg-[#ffa726] px-6 py-20 text-white sm:px-10">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="bubble-float absolute bottom-[-60px] left-[5%] h-20 w-20 rounded-full bg-white/10"></div>
+    <div class="bubble-float absolute bottom-[-60px] left-[20%] h-12 w-12 rounded-full bg-white/10" style="animation-delay: 2s;"></div>
+    <div class="bubble-float absolute bottom-[-80px] left-[70%] h-28 w-28 rounded-full bg-white/10" style="animation-delay: 1s;"></div>
+    <div class="bubble-float absolute bottom-[-60px] left-[85%] h-16 w-16 rounded-full bg-white/10" style="animation-delay: 3s;"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
     <div class="reveal lg:col-span-7">
       <span class="inline-flex items-center rounded-full bg-white/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
         Minigame Unggulan
@@ -31,10 +38,13 @@ const bullets = [
       </ul>
     </div>
 
-    <div class="reveal flex justify-center lg:col-span-5">
-      <div class="rounded-3xl border-[2.5px] border-[#1a1a1a] bg-white/10 p-4 backdrop-blur-sm">
-        <canvas id="rive-char-canvas" width="360" height="400" class="max-w-full"></canvas>
-      </div>
+    <div class="reveal flex items-end justify-center lg:col-span-5">
+      <canvas
+        id="rive-char-canvas"
+        width="420"
+        height="480"
+        class="block h-[340px] w-full max-w-[380px] sm:h-[440px] sm:max-w-[420px]"
+      ></canvas>
     </div>
   </div>
 </section>
