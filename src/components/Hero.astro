@@ -1,0 +1,58 @@
+---
+const apkUrl = 'https://github.com/rynonymous02/Fiqoo-Landing/releases/download/apk/app-release.apk';
+---
+
+<section class="relative flex min-h-[92vh] items-center overflow-hidden bg-[#ffa726] pt-24 sm:pt-20">
+  <div class="blob-1 pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-white/15"></div>
+  <div class="blob-2 pointer-events-none absolute bottom-10 right-1/3 h-72 w-72 rounded-full bg-[#e65100]/15"></div>
+
+  <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 sm:px-10 lg:grid-cols-12">
+    <div class="relative z-10 py-10 lg:col-span-6 lg:py-20">
+      <div class="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-xs font-extrabold text-white backdrop-blur-sm">
+        <span class="h-2 w-2 rounded-full bg-[#fff3cd]"></span>
+        Belajar Fiqih Lebih Menyenangkan
+      </div>
+
+      <h1 class="mt-5 text-4xl font-black leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Belajar <em class="font-['Amiri',serif] not-italic text-[#fff3cd]">Fiqih</em>
+        <br />
+        Seperti Main Game
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-white/95 sm:text-lg">
+        Fiqoo adalah aplikasi belajar fiqih interaktif — seperti Duolingo tapi untuk ilmu syariat. Dari thaharah sampai muamalah, semua bisa dipelajari dengan seru dan menyenangkan.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3.5">
+        <a
+          href={apkUrl}
+          class="inline-flex items-center gap-2.5 rounded-2xl border-[2.5px] border-[#1a1a1a] bg-[#fff8ee] px-6 py-3.5 text-sm font-black text-[#1a1a1a] shadow-[5px_5px_0px_#1a1a1a] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#1a1a1a]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download Beta APK
+        </a>
+        <a
+          href="#fitur"
+          class="inline-flex items-center gap-2 rounded-2xl border-[2.5px] border-white/70 bg-white/15 px-6 py-3.5 text-sm font-extrabold text-white backdrop-blur-sm transition hover:bg-white/25"
+        >
+          Lihat Fitur
+        </a>
+      </div>
+    </div>
+
+    <div class="relative flex items-end justify-center self-end lg:col-span-6">
+      <img
+        src="/images/holding-app.webp"
+        alt="Pratinjau aplikasi Fiqoo di smartphone Android"
+        width="580"
+        height="640"
+        loading="eager"
+        class="animate-floatup block w-full max-w-[540px] object-contain"
+      />
+    </div>
+  </div>
+</section>

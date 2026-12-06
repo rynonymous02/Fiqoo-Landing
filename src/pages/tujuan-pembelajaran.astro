@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+
+const apkUrl = 'https://github.com/rynonymous02/Fiqoo-Landing/releases/download/apk/app-release.apk';
+
+const goals = [
+  {
+    num: '1',
+    title: 'Memahami Dasar-Dasar Thaharah',
+    desc: 'Peserta mampu membedakan hadas dan najis, memahami cara bersuci yang benar sesuai mazhab, dan menerapkannya dalam kehidupan sehari-hari.',
+  },
+  {
+    num: '2',
+    title: 'Menguasai Tata Cara Ibadah',
+    desc: 'Peserta mampu melaksanakan shalat, puasa, zakat, dan haji dengan pemahaman dalil yang kuat serta penerapan yang sesuai syariat.',
+  },
+  {
+    num: '3',
+    title: 'Mengenal Perbedaan Mazhab',
+    desc: 'Peserta mampu memahami khilafiyah (perbedaan pendapat) antar mazhab fiqih secara obyektif tanpa fanatisme yang berlebihan.',
+  },
+  {
+    num: '4',
+    title: 'Membaca Dalil dengan Benar',
+    desc: "Peserta dapat merujuk pada Al-Qur'an dan Hadits sebagai sumber hukum, serta memahami konteks penggunaannya dalam penetapan hukum fiqih.",
+  },
+  {
+    num: '5',
+    title: 'Menerapkan Fiqih Muamalah',
+    desc: 'Peserta mampu menerapkan hukum Islam dalam transaksi sehari-hari seperti jual beli, utang piutang, dan akad-akad modern yang relevan.',
+  },
+  {
+    num: '6',
+    title: 'Konsistensi Belajar Mandiri',
+    desc: 'Melalui sistem streak dan gamifikasi, peserta terbentuk kebiasaan belajar ilmu syariat secara mandiri, rutin, dan menyenangkan setiap harinya.',
+  },
+];
+
+const methods = [
+  {
+    title: 'Gamifikasi',
+    desc: 'XP, streak, level, dan badge membuat proses belajar terasa seperti bermain game — meningkatkan motivasi intrinsik secara alami.',
+  },
+  {
+    title: 'Spaced Repetition',
+    desc: 'Sistem pengulangan terjadwal memastikan materi yang dipelajari tersimpan dalam memori jangka panjang, bukan sekadar hafalan sesaat.',
+  },
+  {
+    title: 'Contextual Learning',
+    desc: 'Materi disajikan dalam konteks situasi nyata — bukan hanya teori — sehingga penerapannya dalam kehidupan sehari-hari lebih mudah dipahami.',
+  },
+];
+---
+
+<Layout
+  title="Tujuan Pembelajaran — Fiqoo"
+  description="Kompetensi utama dan metode belajar berbasis gamifikasi, spaced repetition, dan contextual learning di aplikasi Fiqoo."
+>
+  <Navbar />
+  <main>
+    <PageHero
+      badge="Tujuan Pembelajaran"
+      title="Apa yang Akan Kamu"
+      highlight="Capai?"
+      description="Fiqoo dirancang dengan tujuan pembelajaran yang jelas — setiap fitur dan materi diarahkan untuk membentuk pemahaman fiqih yang kuat, praktis, dan menyeluruh."
+    />
+
+    <section class="px-6 py-16 sm:px-10">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-flex rounded-full bg-[#ffe0b2] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e65100]">
+            Kompetensi Utama
+          </span>
+          <h2 class="mt-3 text-3xl font-black text-[#4e2a00] sm:text-4xl">
+            Tujuan Akhir <em class="font-['Amiri',serif] not-italic text-[#e65100]">Belajar di Fiqoo</em>
+          </h2>
+          <p class="mt-2 text-sm text-[#7a5c30] sm:text-base">
+            Setiap modul di Fiqoo dirancang untuk mencapai kompetensi berikut secara bertahap dan terukur.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {goals.map((g) => (
+            <article class="reveal rounded-2xl border-[2.5px] border-[#1a1a1a] bg-white p-6 shadow-[5px_5px_0px_#1a1a1a]">
+              <div class="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#1a1a1a] bg-[#ffa726] text-sm font-black text-white">
+                {g.num}
+              </div>
+              <h3 class="mt-4 text-lg font-black text-[#2d1a00]">{g.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#7a5c30]">{g.desc}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="reveal mt-16 text-center">
+          <span class="inline-flex rounded-full bg-[#ffe0b2] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e65100]">
+            Pendekatan
+          </span>
+          <h2 class="mt-3 text-3xl font-black text-[#4e2a00] sm:text-4xl">
+            Metode Belajar <em class="font-['Amiri',serif] not-italic text-[#e65100]">Fiqoo</em>
+          </h2>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {methods.map((m) => (
+            <article class="reveal rounded-2xl border-[2.5px] border-[#1a1a1a] border-l-[6px] border-l-[#ffa726] bg-white p-6 shadow-[5px_5px_0px_#1a1a1a]">
+              <h3 class="text-lg font-black text-[#2d1a00]">{m.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#7a5c30]">{m.desc}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="reveal mt-14 rounded-2xl border-[2.5px] border-[#1a1a1a] bg-[#ffa726] p-8 text-center text-white shadow-[6px_6px_0px_#1a1a1a]">
+          <h3 class="text-2xl font-black">Siap Mulai Perjalanan Belajarmu?</h3>
+          <p class="mx-auto mt-2 max-w-xl text-sm text-white/95">
+            Download Fiqoo sekarang dan rasakan cara belajar fiqih yang seru, terstruktur, dan penuh makna.
+          </p>
+          <a
+            href={apkUrl}
+            class="mt-6 inline-flex items-center gap-2 rounded-xl border-[2.5px] border-[#1a1a1a] bg-white px-6 py-3 text-sm font-black text-[#1a1a1a] shadow-[4px_4px_0px_#1a1a1a] transition hover:bg-[#fef5e5]"
+          >
+            Download Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

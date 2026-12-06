@@ -1,0 +1,27 @@
+---
+interface Props {
+  badge: string;
+  title: string;
+  highlight: string;
+  description: string;
+}
+
+const { badge, title, highlight, description } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-[#ffa726] px-6 pb-16 pt-32 text-center sm:px-10">
+  <div class="blob-1 pointer-events-none absolute -left-20 -top-24 h-96 w-96 rounded-full bg-white/15"></div>
+  <div class="blob-2 pointer-events-none absolute bottom-4 right-10 h-64 w-64 rounded-full bg-[#e65100]/15"></div>
+
+  <div class="relative z-10 mx-auto max-w-2xl">
+    <span class="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white">
+      {badge}
+    </span>
+    <h1 class="mt-4 text-4xl font-black leading-tight text-white sm:text-5xl">
+      {title} <em class="font-['Amiri',serif] not-italic text-[#fff3cd]">{highlight}</em>
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/90">
+      {description}
+    </p>
+  </div>
+</section>

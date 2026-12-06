@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import Features from '../components/Features.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import MinigameShowcase from '../components/MinigameShowcase.astro';
+import BetaSection from '../components/BetaSection.astro';
+import SupportTeam from '../components/SupportTeam.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Fiqoo — Belajar Fiqih Seru & Mudah Seperti Main Game"
+  description="Aplikasi belajar fiqih interaktif berbasis gamifikasi seperti Duolingo untuk ilmu syariat. Pelajari thaharah, shalat, zakat, puasa, hingga muamalah."
+>
+  <Navbar />
+  <main>
+    <Hero />
+    <Stats />
+    <Features />
+    <HowItWorks />
+    <MinigameShowcase />
+    <BetaSection />
+    <SupportTeam />
+    <Testimonials />
+  </main>
+  <Footer />
+</Layout>

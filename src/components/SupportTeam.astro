@@ -1,0 +1,66 @@
+---
+const roles = [
+  {
+    title: 'Flutter Developer',
+    desc: 'Bantu kami membangun tampilan dan fitur interaktif yang optimal untuk Android & iOS.',
+  },
+  {
+    title: 'UI/UX Designer',
+    desc: 'Rancang pengalaman belajar yang intuitif, menarik, dan sesuai identitas visual Fiqoo.',
+  },
+  {
+    title: 'Konten Fiqih',
+    desc: 'Punya ilmu syariat? Susun materi fiqih yang akurat, mudah dipahami, dan sesuai mazhab.',
+  },
+  {
+    title: 'QA Tester',
+    desc: 'Tes fitur baru, laporkan bug, dan pastikan Fiqoo berjalan sempurna di semua perangkat.',
+  },
+  {
+    title: 'Community & Media',
+    desc: 'Sebarkan Fiqoo ke komunitas muslim, santri, dan pelajar sebagai wajah dakwah digital.',
+  },
+  {
+    title: 'Konsultan Ulama',
+    desc: 'Verifikasi konten fiqih agar sesuai rujukan kitab klasik dan pendapat mazhab yang sahih.',
+  },
+];
+---
+
+<section id="dukung" class="bg-[#fff8ee] px-6 py-20 sm:px-10">
+  <div class="mx-auto max-w-6xl">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-[#ffe0b2] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e65100]">
+        Dukung Kami
+      </span>
+      <h2 class="mt-3 text-3xl font-black text-[#4e2a00] sm:text-4xl">
+        Bergabunglah Bersama Tim <em class="font-['Amiri',serif] not-italic text-[#e65100]">Fiqoo</em>
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#7a5c30] sm:text-base">
+        Fiqoo dibangun dengan semangat menyebarkan ilmu syariat secara modern. Kami terbuka untuk kolaborasi dari developer hingga ulama konsultan.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {roles.map((r) => (
+        <div class="reveal rounded-2xl border-[2.5px] border-[#1a1a1a] bg-white p-6 shadow-[5px_5px_0px_#1a1a1a]">
+          <h3 class="text-base font-black text-[#2d1a00]">{r.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#7a5c30]">{r.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="reveal mt-10 rounded-2xl border-[2.5px] border-[#1a1a1a] bg-[#ffa726] p-8 text-center text-white shadow-[6px_6px_0px_#1a1a1a]">
+      <h3 class="text-2xl font-black">Bersama, Kita Sebarkan Ilmu Syariat</h3>
+      <p class="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-white/95">
+        Tidak perlu berpengalaman puluhan tahun. Yang kami butuhkan adalah semangat, komitmen, dan keinginan untuk berkontribusi pada proyek dakwah digital ini.
+      </p>
+      <a
+        href="mailto:rynonymouspc2@gmail.com?subject=Bergabung%20dengan%20Fiqoo"
+        class="mt-6 inline-flex items-center gap-2 rounded-xl border-[2.5px] border-[#1a1a1a] bg-white px-6 py-3 text-sm font-black text-[#1a1a1a] shadow-[4px_4px_0px_#1a1a1a] transition hover:bg-[#fef5e5]"
+      >
+        Hubungi Tim Kami
+      </a>
+    </div>
+  </div>
+</section>

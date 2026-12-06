@@ -1,0 +1,60 @@
+---
+const bullets = [
+  'Identifikasi jenis najis (mukhaffafah, mutawassitah, mughallazah)',
+  'Pilih metode thaharah yang tepat sesuai kondisi',
+  'Simulasi situasi nyata: masjid, rumah, dan luar ruangan',
+  'Dapatkan poin dan naiki level bersama teman',
+];
+---
+
+<section id="minigame" class="relative overflow-hidden bg-[#e65100] px-6 py-20 text-white sm:px-10">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+    <div class="reveal lg:col-span-7">
+      <span class="inline-flex items-center rounded-full bg-white/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+        Minigame Unggulan
+      </span>
+      <h2 class="mt-3 text-3xl font-black sm:text-4xl">
+        Najis <em class="font-['Amiri',serif] not-italic text-[#fff3cd]">Simulator</em>
+      </h2>
+      <p class="mt-3 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+        Minigame pertama Fiqoo yang bikin belajar thaharah jadi asyik. Hadapi berbagai situasi sehari-hari, tentukan hukum najisnya, dan pilih cara bersucinya.
+      </p>
+      <ul class="mt-6 space-y-2.5 text-sm font-bold text-white/95">
+        {bullets.map((b) => (
+          <li class="flex items-center gap-2.5">
+            <svg class="h-4 w-4 shrink-0 text-[#fff3cd]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal flex justify-center lg:col-span-5">
+      <div class="rounded-3xl border-[2.5px] border-[#1a1a1a] bg-white/10 p-4 backdrop-blur-sm">
+        <canvas id="rive-char-canvas" width="360" height="400" class="max-w-full"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/@rive-app/canvas@latest/rive.js" defer></script>
+<script is:inline>
+  window.addEventListener('load', () => {
+    const canvas = document.getElementById('rive-char-canvas');
+    const RiveLib = window.rive || window.Rive;
+    if (!canvas || !RiveLib) return;
+    const r = new RiveLib.Rive({
+      src: '/images/char-01.riv',
+      canvas,
+      autoplay: true,
+      stateMachines: 'SplashAnim',
+      layout: new RiveLib.Layout({
+        fit: RiveLib.Fit.Contain,
+        alignment: RiveLib.Alignment.BottomCenter,
+      }),
+      onLoad: () => r.resizeDrawingSurfaceToCanvas(),
+    });
+  });
+</script>

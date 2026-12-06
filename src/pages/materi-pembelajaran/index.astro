@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import PageHero from '../../components/PageHero.astro';
+import Footer from '../../components/Footer.astro';
+
+const allMateri = (await getCollection('materi')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const tagColor: Record<string, string> = {
+  thaharah: 'bg-[#e65100]',
+  ibadah: 'bg-[#ff8f00]',
+  muamalah: 'bg-[#2e7d32]',
+  akhlak: 'bg-[#7b1fa2]',
+};
+---
+
+<Layout
+  title="Materi Pembelajaran — Fiqoo"
+  description="Kurikulum fiqih lengkap dan terstruktur di Fiqoo: Thaharah, Shalat, Puasa, Zakat, Haji, Muamalah, hingga Fiqih Kontemporer."
+>
+  <Navbar />
+  <main>
+    <PageHero
+      badge="Materi Pembelajaran"
+      title="Kurikulum Fiqih"
+      highlight="Lengkap & Terstruktur"
+      description="Dari bab thaharah hingga muamalah kontemporer — semua tersedia dalam format interaktif yang mudah dipahami siapa saja."
+    />
+
+    <section class="px-6 py-16 sm:px-10">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal flex flex-wrap items-center justify-center gap-2.5">
+          {[
+            { id: 'semua', label: 'Semua' },
+            { id: 'thaharah', label: 'Thaharah' },
+            { id: 'ibadah', label: 'Ibadah' },
+            { id: 'muamalah', label: 'Muamalah' },
+            { id: 'akhlak', label: 'Akhlak & Adab' },
+          ].map((tab, idx) => (
+            <button
+              type="button"
+              data-filter={tab.id}
+              class={`materi-tab rounded-full border-2 border-[#1a1a1a] px-4 py-1.5 text-xs font-extrabold transition ${
+                idx === 0
+                  ? 'bg-[#1a1a1a] text-white'
+                  : 'bg-white text-[#2d1a00] hover:bg-[#ffe0b2]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {allMateri.map((item) => (
+            <article
+              data-category={item.data.category}
+              class="materi-card reveal flex flex-col justify-between rounded-2xl border-[2.5px] border-[#1a1a1a] bg-white p-6 shadow-[5px_5px_0px_#1a1a1a]"
+            >
+              <div>
+                <span
+                  class={`inline-block rounded-lg px-2.5 py-0.5 text-[11px] font-extrabold text-white ${
+                    tagColor[item.data.category] ?? 'bg-[#e65100]'
+                  }`}
+                >
+                  {item.data.categoryLabel}
+                </span>
+                <h2 class="mt-3 text-lg font-black text-[#2d1a00]">
+                  <a href={`/materi-pembelajaran/${item.id}`} class="hover:text-[#e65100]">
+                    {item.data.title}
+                  </a>
+                </h2>
+                <p class="mt-2 text-sm leading-relaxed text-[#7a5c30]">
+                  {item.data.summary}
+                </p>
+              </div>
+              <div class="mt-5">
+                <a
+                  href={`/materi-pembelajaran/${item.id}`}
+                  class="text-xs font-black text-[#e65100] hover:underline"
+                >
+                  Baca ringkasan materi →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+
+  <script is:inline>
+    const tabs = document.querySelectorAll('.materi-tab');
+    const cards = document.querySelectorAll('.materi-card');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.classList.remove('bg-[#1a1a1a]', 'text-white');
+          t.classList.add('bg-white', 'text-[#2d1a00]');
+        });
+        tab.classList.add('bg-[#1a1a1a]', 'text-white');
+        tab.classList.remove('bg-white', 'text-[#2d1a00]');
+        const filter = tab.getAttribute('data-filter');
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.style.display = filter === 'semua' || cat === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Layout>

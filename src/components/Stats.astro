@@ -1,0 +1,59 @@
+---
+const stats = [
+  { value: '500+', target: 500, suffix: '+', label: 'Materi Fiqih' },
+  { value: '1000+', target: 1000, suffix: '+', label: 'Soal Interaktif' },
+  { value: '4', target: 4, suffix: '', label: 'Mazhab Dibahas' },
+  { value: 'Beta', target: null, suffix: '', label: 'Testing Aktif' },
+];
+---
+
+<section aria-label="Statistik kurikulum Fiqoo" class="border-y-2 border-[#1a1a1a] bg-white px-6 py-8">
+  <div class="mx-auto grid max-w-5xl grid-cols-2 gap-6 text-center md:grid-cols-4">
+    {stats.map((s) => (
+      <div>
+        <div
+          class={`text-3xl font-black text-[#e65100] sm:text-4xl ${s.target ? 'counter' : ''}`}
+          data-target={s.target ?? undefined}
+          data-suffix={s.suffix}
+        >
+          {s.value}
+        </div>
+        <div class="mt-1 text-xs font-extrabold uppercase tracking-wider text-[#7a5c30]">
+          {s.label}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  const statsSection = document.querySelector('.counter')?.closest('section');
+  if (statsSection) {
+    const animateCounter = (el) => {
+      const target = parseInt(el.dataset.target || '0', 10);
+      const suffix = el.dataset.suffix || '';
+      const steps = 40;
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        const progress = step / steps;
+        const eased = 1 - (1 - progress) * (1 - progress);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (step >= steps) {
+          el.textContent = target + suffix;
+          clearInterval(timer);
+        }
+      }, 30);
+    };
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          document.querySelectorAll('.counter').forEach(animateCounter);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(statsSection);
+  }
+</script>

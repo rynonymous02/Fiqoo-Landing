@@ -1,0 +1,55 @@
+---
+const testimonials = [
+  {
+    initials: 'AR',
+    name: 'Ahmad Rifai',
+    role: 'Mahasiswa IAIN Malang',
+    quote:
+      'Akhirnya ada aplikasi fiqih yang seru! Najis Simulator bikin langsung paham hukumnya. Lebih masuk daripada baca kitab sendiri.',
+  },
+  {
+    initials: 'SN',
+    name: 'Siti Nuraini',
+    role: 'Guru MI Jombang',
+    quote:
+      'Learning Path-nya sangat terstruktur. Saya yang awam jadi tahu urutan belajar fiqih dari mana. Streak harian bikin konsisten tiap hari!',
+  },
+  {
+    initials: 'FH',
+    name: 'Fadhil Hakim',
+    role: 'Santri Pesantren Sidogiri',
+    quote:
+      'Quiz drilling-nya mirip Anki tapi jauh lebih menyenangkan. Tinggal nunggu materi zakat dan haji lengkap, pasti wajib direkomendasikan!',
+  },
+];
+---
+
+<section class="px-6 py-20 sm:px-10">
+  <div class="mx-auto max-w-6xl">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-[#ffe0b2] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e65100]">
+        Beta Tester
+      </span>
+      <h2 class="mt-3 text-3xl font-black text-[#4e2a00] sm:text-4xl">
+        Kata Mereka yang <em class="font-['Amiri',serif] not-italic text-[#e65100]">Sudah Coba</em>
+      </h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {testimonials.map((t) => (
+        <article class="reveal flex flex-col justify-between rounded-2xl border-[2.5px] border-[#1a1a1a] bg-white p-6 shadow-[5px_5px_0px_#1a1a1a]">
+          <p class="text-sm leading-relaxed text-[#2d1a00]">“{t.quote}”</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1a1a1a] bg-[#ffa726] text-xs font-black text-white">
+              {t.initials}
+            </div>
+            <div>
+              <div class="text-sm font-black text-[#2d1a00]">{t.name}</div>
+              <div class="text-xs font-semibold text-[#7a5c30]">{t.role}</div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

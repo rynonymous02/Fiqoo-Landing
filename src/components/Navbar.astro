@@ -1,0 +1,78 @@
+---
+const pathname = Astro.url.pathname;
+const apkUrl = 'https://github.com/rynonymous02/Fiqoo-Landing/releases/download/apk/app-release.apk';
+
+const navItems = [
+  { href: '/', label: 'Beranda' },
+  { href: '/tujuan-pembelajaran', label: 'Tujuan Pembelajaran' },
+  { href: '/materi-pembelajaran', label: 'Materi Pembelajaran' },
+  { href: '/developer', label: 'Developer' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+};
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-[#ffa726]/20 bg-[#fef5e5]/90 backdrop-blur-md">
+  <nav
+    aria-label="Navigasi utama"
+    class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8"
+  >
+    <a href="/" class="flex items-center gap-2.5 no-underline">
+      <span class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-[#ffa726] shadow-[0_4px_12px_rgba(255,167,38,0.4)]">
+        <img
+          src="/images/fiqo-icon.webp"
+          alt="Logo Fiqoo"
+          width="36"
+          height="36"
+          class="h-full w-full object-contain"
+        />
+      </span>
+      <span class="text-xl font-black tracking-tight text-[#e65100]">Fiqoo</span>
+    </a>
+
+    <ul class="hidden items-center gap-7 md:flex">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={`text-sm font-bold transition-colors ${
+              isActive(item.href)
+                ? 'text-[#e65100]'
+                : 'text-[#7a5c30] hover:text-[#e65100]'
+            }`}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href={apkUrl}
+        class="rounded-full bg-[#ffa726] px-5 py-2 text-xs font-extrabold text-white shadow-[0_4px_14px_rgba(255,167,38,0.35)] transition hover:-translate-y-0.5 hover:bg-[#e65100] sm:text-sm"
+      >
+        Download
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="flex items-center justify-center gap-4 border-t border-[#ffa726]/15 px-4 py-2 text-xs font-bold md:hidden">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+        class={`whitespace-nowrap ${
+          isActive(item.href) ? 'text-[#e65100]' : 'text-[#7a5c30]'
+        }`}
+      >
+        {item.label}
+      </a>
+    ))}
+  </div>
+</header>
